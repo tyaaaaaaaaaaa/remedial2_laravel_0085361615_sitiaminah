@@ -30,8 +30,19 @@ class PaketController extends Controller
             'tanggal_kirim' => $request -> tanggal_kirim,
             'status' => $request -> status ??'Diproses',
         ]);
+
+        $validated = $request ->validate([
+        'kode_resi' => 'required|unique:tb_paket,kode_resi',
+        'nama_pengirim' => 'required',
+        'tujuan_kota' => 'required',
+        'berat_kg' => 'required|integer|min:1',
+        'tanggal_kirim' => 'required|date',
+    ]);
+
+    
         return redirect('/paket')->with('succes','Data paket berhasil ditambahkan!');
     }
+
     public function destroy($id) 
     {
         $paket = Paket::findOrFail($id);
@@ -39,4 +50,5 @@ class PaketController extends Controller
 
         return redirect('/paket')->with('success', 'Data paket berhasil dihapus!');
     }
+
 }

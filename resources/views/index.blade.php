@@ -206,7 +206,8 @@
                         <td><span class="badge badge-diproses">Diproses</span></td>
                         <td>
                             <form action="/paket/hapus/1" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data paket ini?')">
-                                <!-- Jangan lupa tambahkan @csrf -->
+                               
+                                @csrf
                                 <button type="submit" class="btn-delete">Hapus</button>
                             </form>
                         </td>

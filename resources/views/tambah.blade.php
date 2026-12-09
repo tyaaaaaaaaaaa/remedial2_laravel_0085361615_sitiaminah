@@ -112,14 +112,19 @@
             <p>Isi data pengirim dan tujuan untuk dimasukkan ke antrean pengiriman</p>
         </div>
 
-        <!-- Tampilkan blok ini hanya jika $errors->any() -->
+        @if ($errors->any())
         <div class="alert-error">
-            Pesan error validasi ditampilkan di sini.
+           <ul>
+            @foreach ($errors -> all() as $error )
+                <li>{{$errors}}</li>
+            @endforeach
+           </ul>
         </div>
 
         <!-- Arahkan action ke route /paket/simpan dan jangan lupa -->
-            @csrf
+           
         <form action="/paket/simpan" method="POST">
+            @csrf
             <div class="form-group">
                 <label>Kode Resi</label>
                 <input type="text" name="kode_resi" class="form-control" placeholder="Contoh: KLT-005">
